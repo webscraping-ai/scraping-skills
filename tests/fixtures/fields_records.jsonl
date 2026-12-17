@@ -1,0 +1,3 @@
+{"result": {"title": "A Light in the Attic", "price": "£51.77", "currency": "gbp", "in_stock": "In stock (22 available)", "stock_count": "22 available", "url": "https://books.toscrape.com/catalogue/a-light-in-the-attic_1000/index.html", "published": "March 3, 2021", "tags": "poetry; classics"}}
+{"title": "Broken Row", "price": "N/A", "currency": "dollars", "in_stock": "maybe", "stock_count": "2.5", "url": "/relative/path", "published": "someday", "tags": null, "color": "red"}
+{"title": "Euro Row", "price": "1.299,50 €", "currency": "EUR", "in_stock": false, "stock_count": 3, "url": null, "published": "2026-12-01", "tags": ["a", "b"]}

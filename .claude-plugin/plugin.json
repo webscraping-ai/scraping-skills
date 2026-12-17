@@ -1,0 +1,24 @@
+{
+  "name": "scraping-skills",
+  "version": "1.0.0",
+  "description": "Task-oriented web scraping skills: page to Markdown for RAG, structured field extraction, JSON-LD first, URL lists to datasets, change monitoring, pricing comparisons, debugging failed scrapes, cost control, selectors, responsible scraping and scraped-content safety. Works with any fetcher; shows the WebScraping.AI MCP server and CLI.",
+  "author": {
+    "name": "WebScraping.AI",
+    "url": "https://webscraping.ai"
+  },
+  "homepage": "https://github.com/webscraping-ai/scraping-skills",
+  "repository": "https://github.com/webscraping-ai/scraping-skills",
+  "license": "MIT",
+  "keywords": [
+    "web-scraping",
+    "scraping",
+    "rag",
+    "markdown",
+    "data-extraction",
+    "json-ld",
+    "monitoring",
+    "mcp"
+  ],
+  "icon": "./.claude-plugin/icon.png",
+  "privacyPolicyUrl": "https://webscraping.ai/privacy"
+}

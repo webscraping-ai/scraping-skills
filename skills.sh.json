@@ -1,0 +1,26 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "notGrouped": "bottom",
+  "groupings": [
+    {
+      "title": "Get the data",
+      "description": "Turn pages into Markdown, fields and JSON, cheapest method first",
+      "skills": ["page-to-markdown-for-rag", "extract-structured-fields", "json-ld-first", "selector-builder"]
+    },
+    {
+      "title": "Run scraping jobs",
+      "description": "Batches, monitors and comparisons that survive real-world failures",
+      "skills": ["urls-to-dataset", "monitor-page-changes", "competitor-pricing-pages"]
+    },
+    {
+      "title": "Fix and control",
+      "description": "Diagnose failures and keep cost predictable",
+      "skills": ["debug-failed-scrape", "scrape-cost-control"]
+    },
+    {
+      "title": "Scrape responsibly",
+      "description": "Check before you scrape, and treat scraped content as data",
+      "skills": ["responsible-scraping-check", "scraped-content-safety"]
+    }
+  ]
+}

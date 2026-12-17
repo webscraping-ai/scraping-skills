@@ -1,0 +1,10 @@
+{
+  "name": "scraping-skills",
+  "version": "1.0.0",
+  "description": "Task-oriented web scraping skills: page to Markdown for RAG, structured field extraction, JSON-LD first, URL lists to datasets, change monitoring, pricing comparisons, debugging failed scrapes, cost control, selectors, responsible scraping and scraped-content safety. Works with any fetcher; shows the WebScraping.AI MCP server and CLI.",
+  "mcpServers": {
+    "webscraping-ai": {
+      "httpUrl": "https://mcp.webscraping.ai/mcp"
+    }
+  }
+}

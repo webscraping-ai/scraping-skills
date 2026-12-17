@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "webscraping-ai": {
+      "type": "http",
+      "url": "https://mcp.webscraping.ai/mcp"
+    }
+  }
+}
