@@ -63,8 +63,13 @@ Tested: run on 2026-12-17 with the values shown; the repo's unit tests cover the
 
 The fields endpoint fetches the page and has an LLM fill your named fields from the page's own content.
 
-- **MCP:** `webscraping_ai_fields` with
-  `{"url": "https://books.toscrape.com/catalogue/a-light-in-the-attic_1000/index.html", "fields": {"title": "book title", "price": "current price as a number, no currency symbol", "currency": "ISO currency code", "in_stock": "true or false", "stock_count": "number of copies available", "upc": "the UPC code"}, "js": false, "proxy": "datacenter"}`
+- **MCP:** `webscraping_ai_fields` with `url` set to `https://books.toscrape.com/catalogue/a-light-in-the-attic_1000/index.html`, `"js": false`, `"proxy": "datacenter"` and a `fields` object with the keys `title`, `price` and `in_stock` (each mapped to a short instruction). It returned:
+
+  ```json
+  {"result": {"title": "A Light in the Attic", "price": "£51.77", "in_stock": "In stock (22 available)"}}
+  ```
+
+  Tested 2026-12-17 via the hosted MCP. The values are strings exactly as the page shows them, and the validator above turns them into `51.77` and `true`. Add more keys (`currency`, `stock_count`, `upc`) the same way; those extra keys weren't part of the tested call.
 - **CLI:**
 
   ```bash
@@ -78,7 +83,7 @@ The response is `{"result": {"title": "...", ...}}`, with exactly the keys you a
 
 For a single fact ("does this page mention a return policy?") use `webscraping_ai_question` / `webscraping-ai ask` instead. For a page type you'll scrape often, `webscraping_ai_data` / `webscraping-ai data` returns a fixed set of snake_case fields per site and page type without a field list. It's priced per request, see https://webscraping.ai/docs#data.
 
-Untested here: needs an API key. Tool names, parameters and flags were checked against webscraping-ai-mcp 1.4.0 and webscraping-ai-cli 1.3.0. Docs: https://webscraping.ai/docs#ai-fields
+The MCP call above was tested. The CLI command is untested: it needs an API key, and its flags were checked against webscraping-ai-cli 1.3.0. Docs: https://webscraping.ai/docs#ai-fields
 
 ## Gotchas
 

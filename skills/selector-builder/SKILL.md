@@ -69,15 +69,22 @@ Get the same HTML your production scraper will see, then test selectors server-s
 
 - **Raw HTML to build against:** `webscraping-ai html <url> --no-js --proxy datacenter -o page1.html` (add `--js` if the content only appears after rendering), or MCP `webscraping_ai_html` with `{"url": "...", "js": false, "proxy": "datacenter"}`.
 - **Test several selectors in one call:** MCP `webscraping_ai_selected_multiple` with
-  `{"url": "...", "selectors": ["div.product_main h1", "div.product_main p.price_color", "p.star-rating"], "js": false, "proxy": "datacenter"}`,
-  or the CLI `webscraping-ai selected-multiple <url> -s "div.product_main h1" -s "div.product_main p.price_color" --no-js`.
-  The result is an array of arrays: one inner array per selector, in request order, holding the inner HTML of every match. An empty inner array means no match. Inner HTML doesn't include the element's own attributes, so select a child or use `html` when you need an attribute.
+  `{"url": "https://quotes.toscrape.com/", "selectors": ["div.quote span.text", "div.quote small.author"], "js": false, "proxy": "datacenter"}`
+  returned one array per selector, in request order: 10 quote texts and 10 authors. Trimmed:
+
+  ```json
+  [["“The world as we have created it is a process of our thinking. It cannot be changed without changing our thinking.”", "…"],
+   ["Albert Einstein", "J.K. Rowling", "…"]]
+  ```
+
+  Tested 2026-12-17 via the hosted MCP. Equal counts across the two arrays confirm both selectors hit every quote card. The CLI equivalent is `webscraping-ai selected-multiple https://quotes.toscrape.com/ -s "div.quote span.text" -s "div.quote small.author" --no-js --proxy datacenter` (untested).
+  Each inner array holds the inner HTML of every match, and an empty inner array means no match. Inner HTML doesn't include the element's own attributes, so select a child or use `html` when you need an attribute.
 - **One element:** `webscraping_ai_selected` / `webscraping-ai selected <url> -s "<css>"` returns the first match's HTML and a 400 "Element not found" when nothing matches.
 - **Wait for JS-rendered elements:** add `wait_for` (MCP) / `--wait-for "<css>"` (CLI) with the selector you're about to use.
 
 `:-soup-contains()` only works in BeautifulSoup. With the API, stick to standard CSS selectors and filter by label text in your own code.
 
-Untested here: needs an API key. Tool names and flags were checked against webscraping-ai-mcp 1.4.0 and webscraping-ai-cli 1.3.0. Docs: https://webscraping.ai/docs#selected-multiple
+Apart from the `webscraping_ai_selected_multiple` call above, the examples here are untested: they need an API key. Tool names and flags were checked against webscraping-ai-mcp 1.4.0 and webscraping-ai-cli 1.3.0. Docs: https://webscraping.ai/docs#selected-multiple
 
 ## Gotchas
 
