@@ -13,8 +13,10 @@ permissions:
 
 jobs:
   lint-and-test:
-    runs-on: ubuntu-latest
+    # 24.04: actions/setup-python has no Python 3.9 build for ubuntu-latest (26.04)
+    runs-on: ubuntu-24.04
     strategy:
+      fail-fast: false
       matrix:
         python-version: ["3.9", "3.13"]
     steps:
