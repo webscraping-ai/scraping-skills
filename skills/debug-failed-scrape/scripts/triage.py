@@ -23,7 +23,7 @@ import urllib.error
 import urllib.request
 
 USER_AGENT = "scraping-skills/1.0 (+https://github.com/webscraping-ai/scraping-skills)"
-BLOCK_STATUSES = {401, 403, 407, 429, 503, 999}
+BLOCK_STATUSES = {401, 403, 407, 418, 429, 503, 999}
 BLOCK_WORDS = re.compile(
     r"access denied|request blocked|unusual traffic|verify you are (a )?human|are you a robot|"
     r"captcha|enable javascript and cookies|checking your browser|too many requests",
