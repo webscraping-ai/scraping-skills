@@ -253,6 +253,8 @@ def run(args):
             else:
                 for attempt in range(1, args.retries + 2):
                     rec["attempts"] = attempt
+                    for k in ("detail", "final"):  # left over from the previous attempt
+                        rec.pop(k, None)
                     pacer.wait(url) if args.fetcher == "direct" else time.sleep(args.delay)
                     try:
                         rec["status"], rec["data"] = fetch(url, args)

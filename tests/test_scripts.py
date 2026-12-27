@@ -256,12 +256,15 @@ class UrlsToDataset(unittest.TestCase):
             self.assertEqual(self.mod.done_urls(str(out), False), {"https://a.example/1", "https://a.example/2"})
             self.assertEqual(self.mod.done_urls(str(out), True), {"https://a.example/1"})
 
-    def fetch_error(self, status, error, *flags):
-        """Run the script on one URL against a local server that always fails; returns (requests made, record)."""
-        requests, body = [], error if isinstance(error, bytes) else json.dumps(error).encode()
+    def fetch_one(self, responses, *flags):
+        """Run the script on one URL against a local server that sends the (status, body) responses in order,
+        repeating the last one. Returns (requests made, record)."""
+        requests = []
 
         class Handler(http.server.BaseHTTPRequestHandler):
             def do_GET(self):
+                status, body = responses[min(len(requests), len(responses) - 1)]
+                body = body if isinstance(body, bytes) else json.dumps(body).encode()
                 requests.append(self.path)
                 self.send_response(status)
                 self.send_header("Content-Length", str(len(body)))
@@ -282,14 +285,16 @@ class UrlsToDataset(unittest.TestCase):
                 contextlib.redirect_stderr(io.StringIO()):
             urls, out = pathlib.Path(d, "urls.txt"), pathlib.Path(d, "out.jsonl")
             urls.write_text(f"{base}/page\n")
-            self.assertEqual(self.mod.main([str(urls), "-o", str(out), "--no-robots", *flags]), 1)
-            return len(requests), json.loads(out.read_text())
+            code = self.mod.main([str(urls), "-o", str(out), "--no-robots", *flags])
+            rec = json.loads(out.read_text())
+            self.assertEqual(code, 0 if rec["ok"] else 1)
+            return len(requests), rec
 
     def test_wsa_long_block_error_keeps_next_step_and_is_not_retried(self):
         next_step = {"params": {"proxy": "residential"}, "message": "Retry with proxy=residential"}
         error = {"message": "The target website returned HTTP 403", "status_code": 403, "body": "x" * 600,
                  "error_code": "target_blocked", "next_step": next_step}
-        count, rec = self.fetch_error(500, error, "--fetcher", "wsa")
+        count, rec = self.fetch_one([(500, error)], "--fetcher", "wsa")
         self.assertEqual((count, rec["attempts"], rec["final"]), (1, 1, True))
         self.assertEqual(rec["detail"]["error_code"], "target_blocked")
         self.assertEqual(rec["detail"]["next_step"], next_step)
@@ -300,13 +305,21 @@ class UrlsToDataset(unittest.TestCase):
         error = {"message": "The page had no text when it was captured", "error_code": "target_error",
                  "status_code": 200, "status_message": "Page has no text"}
         flags = ["--fetcher", "wsa", "--wsa-endpoint", "text"]
-        count, rec = self.fetch_error(500, error, *flags, "--js")
+        count, rec = self.fetch_one([(500, error)], *flags, "--js")
         self.assertEqual((count, rec["final"]), (3, False))
-        count, rec = self.fetch_error(500, error, *flags)
+        count, rec = self.fetch_one([(500, error)], *flags)
         self.assertEqual((count, rec["final"]), (1, True))
 
+    def test_success_after_retry_drops_the_failed_attempt_fields(self):
+        error = {"message": "no text", "error_code": "target_error", "status_message": "Page has no text"}
+        count, rec = self.fetch_one([(500, error), (200, {"text": "hello"})],
+                                    "--fetcher", "wsa", "--wsa-endpoint", "text", "--js")
+        self.assertEqual((count, rec["ok"], rec["data"]), (2, True, {"text": "hello"}))
+        self.assertNotIn("detail", rec)
+        self.assertNotIn("final", rec)
+
     def test_direct_error_body_is_truncated_in_the_record(self):
-        _, rec = self.fetch_error(404, b"x" * 600)
+        _, rec = self.fetch_one([(404, b"x" * 600)])
         self.assertEqual(rec["detail"], {"body": "x" * 500})
 
     def test_csv_export(self):
