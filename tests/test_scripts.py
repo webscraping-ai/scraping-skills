@@ -174,6 +174,9 @@ class Triage(unittest.TestCase):
         self.assertEqual(self.mod.diagnose((FIX / "block_page.html").read_text(), 403)["verdict"], "blocked")
         self.assertEqual(self.mod.diagnose((FIX / "block_page.html").read_text(), 200)["verdict"], "blocked")
 
+    def test_block_status_without_block_words(self):
+        self.assertEqual(self.mod.diagnose("<h1>I'm a teapot</h1>", 418)["verdict"], "blocked")
+
     def test_ok_and_selector_mismatch(self):
         html = (FIX / "book_page.html").read_text()
         self.assertEqual(self.mod.diagnose(html, 200, expect="A Light in the Attic")["verdict"], "ok")

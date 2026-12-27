@@ -59,13 +59,13 @@ Failed requests aren't billed. Errors from the page endpoints (`html`, `text`, `
  "next_step": {"params": {"proxy": "residential"}, "message": "Retry with proxy=residential ..."}}
 ```
 
-**Follow `next_step`:** retry with `next_step.params` merged into your request, and drop any parameter listed in `next_step.remove`. `next_step.message` and `cost` state the price of that setting; show it to the user before switching a large job over. No `next_step` means a retry with other settings won't help.
+**Follow `next_step`:** retry with `next_step.params` merged into your request, and drop any parameter listed in `next_step.remove`. `next_step.message` and `cost` state the price of that setting; show it to the user before switching a large job over. No `next_step` usually means a retry with other settings won't help.
 
 | error_code | Meaning | Do this |
 |---|---|---|
-| `target_blocked` | target answered 403/429/503/999 | follow `next_step`, or try `proxy: "auto"`, which walks the proxy tiers cheapest first and bills only the one that worked |
+| `target_blocked` | target refused the request with a block status such as 403 or 429 | follow `next_step`, or try `proxy: "auto"`, which walks the proxy tiers cheapest first and bills only the one that worked |
 | `target_challenge` | an anti-bot challenge page came back as content | follow `next_step` |
-| `target_error` | other non-2xx from the target (404, 500…) | check the URL; usually not fixable by settings |
+| `target_error` | other non-2xx from the target (404, 500…), or `text` found no text on the page (`status_message` "Page has no text") | check the URL; usually not fixable by settings. For "Page has no text", set `js: true`; if it's already on, retry with `wait_for` |
 | `target_unreachable` | DNS failure, connection or TLS problem | check the URL; retry later |
 | `wait_for_timeout` | your `wait_for` selector never appeared | wrong selector, or the element needs JS: check `js` |
 | `timeout` | page took too long (504) | raise `timeout` (max 25000 ms); turn off `js` if not needed |
