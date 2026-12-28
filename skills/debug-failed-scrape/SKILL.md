@@ -68,7 +68,7 @@ Failed requests aren't billed. Errors from the page endpoints (`html`, `text`, `
 | `target_error` | other non-2xx from the target (404, 500…), or `text` found no text on the page (`status_message` "Page has no text") | check the URL; usually not fixable by settings. For "Page has no text", set `js: true`; if it's already on, retry with `wait_for` |
 | `target_unreachable` | DNS failure, connection or TLS problem | check the URL; retry later |
 | `wait_for_timeout` | your `wait_for` selector never appeared | wrong selector, or the element needs JS: check `js` |
-| `timeout` | page took too long (504) | raise `timeout` (max 25000 ms); turn off `js` if not needed |
+| `timeout` | page took too long (504) | raise `timeout` (in ms; the API caps larger values, see the [API docs](https://webscraping.ai/docs)); turn off `js` if not needed |
 | `invalid_url`, `forbidden_target` | the URL can't be scraped as given | fix the URL |
 | `custom_proxy_error` | your own proxy refused (407) | fix the proxy credentials |
 | `response_too_large` | page too big | target a section with `selected` |
@@ -81,7 +81,7 @@ How each client shows errors:
 - **MCP tools** return the error JSON above as an error result. Read `error_code` and `next_step` from it.
 - **CLI** prints the message (which includes the suggested retry) to stderr and exits with a distinct code per class: 3 bad request, 4 auth, 5 payment, 6 rate limit, 7 server or target error, 8 timeout, 9 connection.
 
-JS checks: `webscraping-ai html <url> --no-js -o raw.html` vs `webscraping-ai html <url> --js --wait-for ".price" -o rendered.html`, then run `triage.py --html` on each. The MCP equivalents are `webscraping_ai_html` with `"js": false` vs `"js": true, "wait_for": ".price"`. Raise `js_timeout` (max 20000 ms) if a loading spinner is still showing.
+JS checks: `webscraping-ai html <url> --no-js -o raw.html` vs `webscraping-ai html <url> --js --wait-for ".price" -o rendered.html`, then run `triage.py --html` on each. The MCP equivalents are `webscraping_ai_html` with `"js": false` vs `"js": true, "wait_for": ".price"`. Raise `js_timeout` (in ms) if a loading spinner is still showing.
 
 Untested here: needs an API key. Error codes and fields come from the API's OpenAPI spec; flags and exit codes from webscraping-ai-cli 1.3.0. Docs: https://webscraping.ai/docs#errors
 
