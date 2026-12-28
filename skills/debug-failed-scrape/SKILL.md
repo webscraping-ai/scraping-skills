@@ -27,7 +27,7 @@ Almost every broken scrape is one of four things: the data is rendered by JavaSc
 
 ## Worked example
 
-`scripts/triage.py` (Python 3.9+, standard library only; the path is relative to this skill's folder) runs steps 1 and 3 on a URL or a saved file:
+`scripts/triage.py` (Python 3.11+, standard library only; the path is relative to this skill's folder) runs steps 1 and 3 on a URL or a saved file:
 
 ```bash
 python3 scripts/triage.py https://quotes.toscrape.com/js/ --expect "Einstein" --selector-hint 'class="quote"'

@@ -30,7 +30,7 @@ A selector that works on the one page you looked at is a guess. A selector that 
 
 ## Worked example
 
-`scripts/check_selectors.py` (Python 3.9+ with `pip install beautifulsoup4`; the path is relative to this skill's folder) tests a selector file against several pages:
+`scripts/check_selectors.py` (Python 3.11+ with `pip install beautifulsoup4`; the path is relative to this skill's folder) tests a selector file against several pages:
 
 ```json
 {"title":        {"css": "div.product_main h1", "expect": "one"},

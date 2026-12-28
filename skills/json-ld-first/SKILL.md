@@ -24,7 +24,7 @@ Many pages already publish their key data as structured JSON for search engines 
 
 ## Worked example
 
-`scripts/embedded_data.py` (Python 3.9+, standard library only; the path is relative to this skill's folder) does steps 1 and 2 and prints one JSON object:
+`scripts/embedded_data.py` (Python 3.11+, standard library only; the path is relative to this skill's folder) does steps 1 and 2 and prints one JSON object:
 
 ```bash
 python3 scripts/embedded_data.py --url https://quotes.toscrape.com/js/ --no-values

@@ -24,7 +24,7 @@ Pricing pages are built to persuade, not to be compared. Plans are named differe
 
 ## Worked example
 
-`scripts/pricing_matrix.py` (Python 3.9+, standard library only; the path is relative to this skill's folder) takes one JSON line per page in the schema above and prints the matrix. The vendors and numbers here are fictional test data:
+`scripts/pricing_matrix.py` (Python 3.11+, standard library only; the path is relative to this skill's folder) takes one JSON line per page in the schema above and prints the matrix. The vendors and numbers here are fictional test data:
 
 ```bash
 python3 scripts/pricing_matrix.py plans.jsonl --csv matrix.csv

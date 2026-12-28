@@ -30,7 +30,7 @@ Most scraping problems (blocks, angry site owners, legal letters, bad data) can 
 
 ## Worked example
 
-`scripts/robots_check.py` (Python 3.9+, standard library only; the path is relative to this skill's folder) checks URLs against robots.txt, fetching it once per host:
+`scripts/robots_check.py` (Python 3.11+, standard library only; the path is relative to this skill's folder) checks URLs against robots.txt, fetching it once per host:
 
 ```bash
 python3 scripts/robots_check.py https://books.toscrape.com/catalogue/page-2.html https://webscraping.ai/
