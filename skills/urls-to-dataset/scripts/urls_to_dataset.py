@@ -43,9 +43,10 @@ NO_RETRY_CODES = {"target_blocked", "target_challenge", "target_error", "target_
 
 
 class FetchError(Exception):
-    def __init__(self, status, message, retryable, detail=None, retry_after=None):
+    def __init__(self, status, message, retryable, detail=None, retry_after=None, body=""):
         super().__init__(message)
         self.status, self.retryable, self.detail, self.retry_after = status, retryable, detail or {}, retry_after
+        self.body = body  # full response body; detail is what goes into the output record
 
 
 # ---------------------------------------------------------------- extraction
@@ -120,7 +121,7 @@ def http_get(url, timeout, headers=None):
         body = e.read().decode("utf-8", "replace")
         ra = e.headers.get("Retry-After")
         raise FetchError(e.code, f"HTTP {e.code}", e.code in RETRYABLE, {"body": body[:500]},
-                         float(ra) if ra and ra.isdigit() else None)
+                         float(ra) if ra and ra.isdigit() else None, body)
     except (urllib.error.URLError, TimeoutError, OSError) as e:
         raise FetchError(None, f"network error: {getattr(e, 'reason', e)}", True)
 
@@ -148,14 +149,16 @@ def fetch_wsa(url, args):
         status, body = http_get(f"{WSA_BASE}{endpoint}?{qs}", max(args.timeout, 60))
     except FetchError as e:
         try:
-            err = json.loads(e.detail.get("body", ""))
+            err = json.loads(e.body)
         except ValueError:
             err = {}
         detail = {k: err[k] for k in ("message", "error_code", "status_code", "next_step") if k in err}
         # 400/401/402/403 won't get better by retrying; 429 = your concurrency limit.
         # A 500 is retried only for transient codes: a blocked or broken target
         # needs different settings (see next_step), not the same request again.
-        retryable = e.retryable and err.get("error_code") not in NO_RETRY_CODES
+        # Exception: with js on, "Page has no text" means the page hadn't rendered yet.
+        not_rendered = args.js and err.get("status_message") == "Page has no text"
+        retryable = e.retryable and (not_rendered or err.get("error_code") not in NO_RETRY_CODES)
         raise FetchError(e.status, err.get("message") or str(e), retryable, detail, e.retry_after)
     if args.wsa_endpoint == "html":
         return status, extract(body, args.extract, args.types)
@@ -250,6 +253,8 @@ def run(args):
             else:
                 for attempt in range(1, args.retries + 2):
                     rec["attempts"] = attempt
+                    for k in ("detail", "final"):  # left over from the previous attempt
+                        rec.pop(k, None)
                     pacer.wait(url) if args.fetcher == "direct" else time.sleep(args.delay)
                     try:
                         rec["status"], rec["data"] = fetch(url, args)
