@@ -42,7 +42,7 @@ Schema (`schema.json`):
 }
 ```
 
-Validate what an extractor returned (`scripts/validate_fields.py`, Python 3.9+, standard library only; paths are relative to this skill's folder). The script unwraps a `{"result": {...}}` wrapper automatically:
+Validate what an extractor returned (`scripts/validate_fields.py`, Python 3.11+, standard library only; paths are relative to this skill's folder). The script unwraps a `{"result": {...}}` wrapper automatically:
 
 ```bash
 python3 scripts/validate_fields.py schema.json extracted.jsonl --report > clean.jsonl

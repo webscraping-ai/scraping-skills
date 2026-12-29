@@ -24,7 +24,7 @@ A naive monitor compares raw HTML and alerts on every visit, because the HTML ch
 
 ## Worked example
 
-`scripts/page_watch.py` (Python 3.9+, standard library only; the path is relative to this skill's folder) does steps 3 to 5 and 8. Exit code 10 means "changed", so a scheduler can branch on it.
+`scripts/page_watch.py` (Python 3.11+, standard library only; the path is relative to this skill's folder) does steps 3 to 5 and 8. Exit code 10 means "changed", so a scheduler can branch on it.
 
 ```bash
 python3 scripts/page_watch.py plans.html --name plans --state .watch \

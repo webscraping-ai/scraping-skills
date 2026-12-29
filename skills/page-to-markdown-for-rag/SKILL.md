@@ -23,7 +23,7 @@ Good retrieval starts with clean input. Raw HTML wastes tokens on menus, cookie 
 
 ## Worked example
 
-`scripts/chunk_markdown.py` (Python 3.9+, standard library only; the path is relative to this skill's folder) does steps 3 to 6 on any Markdown file:
+`scripts/chunk_markdown.py` (Python 3.11+, standard library only; the path is relative to this skill's folder) does steps 3 to 6 on any Markdown file:
 
 ```bash
 python3 scripts/chunk_markdown.py page.md --url https://docs.example.com/widgets \

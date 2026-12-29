@@ -2,7 +2,7 @@
 
 **Scraping Skills is an open-source pack of 11 Agent Skills that teach AI coding agents (Claude Code, Cursor, Codex, Gemini CLI and others) to do real web scraping jobs well:** turn pages into Markdown for RAG, extract typed fields, build datasets from URL lists, monitor pages for changes, debug failed scrapes and keep costs down. Each skill teaches the method first, so it works with any fetcher (plain HTTP, Playwright, your own scraper), then shows how to do it with the [WebScraping.AI](https://webscraping.ai) MCP server or CLI.
 
-Skills follow the [Agent Skills](https://agentskills.io/specification) format (`SKILL.md` plus helper scripts). The scripts are Python 3.9+ and use only the standard library; `selector-builder` also needs `beautifulsoup4`. MIT licensed.
+Skills follow the [Agent Skills](https://agentskills.io/specification) format (`SKILL.md` plus helper scripts). The scripts are Python 3.11+ and use only the standard library; `selector-builder` also needs `beautifulsoup4`. MIT licensed.
 
 Last updated: 2026-12-17 · Version 1.0.0
 

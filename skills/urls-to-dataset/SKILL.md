@@ -24,7 +24,7 @@ One page is a request. A thousand pages is a job: it gets interrupted, some URLs
 
 ## Worked example
 
-`scripts/urls_to_dataset.py` and `scripts/jsonl_to_csv.py` (Python 3.9+, standard library only; paths are relative to this skill's folder) implement the steps above.
+`scripts/urls_to_dataset.py` and `scripts/jsonl_to_csv.py` (Python 3.11+, standard library only; paths are relative to this skill's folder) implement the steps above.
 
 ```bash
 # urls.txt: one URL per line, # comments allowed
